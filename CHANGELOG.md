@@ -4,6 +4,8 @@ All notable changes to Sunseat. Format: [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-28
+
 ### Added
 - **Add to calendar:** downloads the trip as a calendar file with the seat advice, a link back to the result and a reminder 30 minutes before you leave. When the way back is set, both trips go in. No account or permission needed.
 
@@ -66,7 +68,8 @@ All notable changes to Sunseat. Format: [Keep a Changelog](https://keepachangelo
 - Top-down car with the sun orbiting it, per-seat timelines, map coloured by your seat's sun.
 - Best departure time (±3 h), glare warnings, driver arm index, family mode, Şahin sweat index, share card, TR/EN, light/dark.
 
-[Unreleased]: https://github.com/cankaragoz11/sunseat/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/cankaragoz11/sunseat/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/cankaragoz11/sunseat/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/cankaragoz11/sunseat/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/cankaragoz11/sunseat/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/cankaragoz11/sunseat/compare/v1.1.0...v1.2.0
