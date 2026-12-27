@@ -42,6 +42,7 @@
 | 🪟 **Arka güneşlik** | Arka yan camlara takılan file güneşlikler hesaba katılır. |
 | ☁️ **Gerçek hava** | Open-Meteo'dan bulut, UV ve sıcaklık çeker (16 gün ileriye kadar). |
 | 🖼️ **Paylaşım kartı** | Sonucu 1080x1350 PNG olarak indir. Bağlantı her ayarı URL'de taşır. |
+| 📅 **Takvime ekle** | Yolculuk, koltuk önerisi ve 30 dakika önceden hatırlatmayla takvimine girer. Dönüş saati verdiysen o da eklenir. |
 | ⭐ **Kayıtlı rotalar** | Sık gittiğin rotayı kaydet, tek dokunuşla aç. |
 | 🔈 **İsteğe bağlı sesler** | Yolculuk oynarken güneş arttıkça tizleşen bir tıkırtı, yeni rozette kısa bir çınlama. Varsayılan kapalı. |
 | 🏅 **Rozetler** | 16 gizli rozet: "Gün batımı avcısı", "Gölge ustası", "Şahin sürücüsü"... |
@@ -116,7 +117,7 @@ python -m http.server 8000
 
 - Route map coloured by the sun on *your* seat, up to 3 alternative routes with the shadiest one marked, and an animated top-down car under a live sky you can scrub or play.
 - Precise location picking: street-level search, a fixed-pin "pick on map" mode, GPS and pasted coordinates.
-- Per-seat timelines, the best departure time within ±3 hours, glare warnings, cabin temperature (paint colour matters), a tan map, a four-season comparison, a "trucker arm" index, family seating mode with a baby seat, the return trip added up with seat-swap advice, right-hand drive, rear sunshades, saved routes, 16 hidden badges and a share card.
+- Per-seat timelines, the best departure time within ±3 hours, glare warnings, cabin temperature (paint colour matters), a tan map, a four-season comparison, a "trucker arm" index, family seating mode with a baby seat, the return trip added up with seat-swap advice, right-hand drive, rear sunshades, saved routes, 16 hidden badges, a share card and a calendar file with the seat advice.
 - **Stops:** add a break of 15 minutes to 2 hours; see which way to park, how hot the car gets and whether to swap seats afterwards.
 - **Park mode:** which way should the nose point so the steering wheel stays coolest, and how hot the cabin will be when you return.
 - Installable as a PWA; routes you viewed before still open offline.

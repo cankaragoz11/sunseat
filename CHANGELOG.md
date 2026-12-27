@@ -4,6 +4,9 @@ All notable changes to Sunseat. Format: [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+### Added
+- **Add to calendar:** downloads the trip as a calendar file with the seat advice, a link back to the result and a reminder 30 minutes before you leave. When the way back is set, both trips go in. No account or permission needed.
+
 ## [1.4.0] - 2026-12-24
 
 ### Added
