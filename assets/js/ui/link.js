@@ -1,4 +1,5 @@
 // Paylaşım: her ayarı taşıyan bağlantı ve resim kartı.
+import { makeCalendar } from '../calendar.js';
 import { carById, colorById, setCustom } from '../cars.js';
 import { t } from '../i18n.js';
 import { makeShareCard } from '../share.js';
@@ -90,12 +91,30 @@ export async function shareCard() {
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file], title: 'Sunseat', text: location.href }); return; } catch (e) { /* indirmeye düş */ }
   }
+  download(blob, 'sunseat.png');
+  toast(t('share.saved'));
+}
+
+function download(blob, name) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'sunseat.png';
+  a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  toast(t('share.saved'));
+}
+
+// Yolculuk, koltuk önerisiyle birlikte takvime. Dönüş hesaplandıysa o da ikinci etkinlik olur.
+export function saveCalendar() {
+  if (!state.sim) return;
+  updateHash();
+  const from = state.from.name.split(',')[0], to = state.to.name.split(',')[0];
+  const back = state.ret.on && !$('retOpen').hidden; // düğme yalnızca dönüş hesabı bitince görünür
+  const both = back && $('retText').textContent; // iki yol için ortak öneri
+  const leg = (id, a, b, place, start, route, ...text) => ({ id: `${id}-${start}`, start, end: start + route.duration * 1000, title: `${a} → ${b}`, text: [...text, location.href].filter(Boolean).join('\n'), place, url: location.href });
+  const events = [leg('out', from, to, state.from.name, state.depart, state.route, state.verdictPlain, $('verdictSub').textContent, both)];
+  if (back) events.push(leg('back', to, from, state.to.name, new Date(state.ret.value).getTime(), state.ret.route, both));
+  download(new Blob([makeCalendar(events)], { type: 'text/calendar' }), 'sunseat.ics');
+  toast(t('cal.saved'));
 }
 
 export async function copyLink() {

@@ -3,7 +3,7 @@ const VERSION = 'sunseat-v1.4.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'assets/css/style.css', 'assets/favicon.svg', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
-  'assets/js/app.js', 'assets/js/badges.js', 'assets/js/cabin.js', 'assets/js/cars.js', 'assets/js/features.js',
+  'assets/js/app.js', 'assets/js/badges.js', 'assets/js/cabin.js', 'assets/js/calendar.js', 'assets/js/cars.js', 'assets/js/features.js',
   'assets/js/i18n.js', 'assets/js/model.js', 'assets/js/park.js', 'assets/js/render.js', 'assets/js/route.js',
   'assets/js/share.js', 'assets/js/sim.js', 'assets/js/sound.js', 'assets/js/sun.js', 'assets/js/tan.js', 'assets/js/weather.js',
   'assets/js/ui/core.js', 'assets/js/ui/family.js', 'assets/js/ui/form.js', 'assets/js/ui/link.js', 'assets/js/ui/map.js', 'assets/js/ui/mode.js', 'assets/js/ui/parking.js', 'assets/js/ui/results.js', 'assets/js/ui/return.js', 'assets/js/ui/trip.js',

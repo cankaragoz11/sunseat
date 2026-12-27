@@ -8,7 +8,7 @@ import {
   showStop, removeStop, renderStopMinutes, saveCurrentRoute, renderPresets, renderCars, updateCustom, renderSwatches,
   setupAutocomplete, swapEnds,
 } from './ui/form.js';
-import { updateHash, readHash, shareCard, copyLink } from './ui/link.js';
+import { updateHash, readHash, shareCard, copyLink, saveCalendar } from './ui/link.js';
 import { map, setTiles, initMap, placeMarkers, picking, startPick, finishPick, locateMe, paintRoute } from './ui/map.js';
 import { setMode, applyModeTexts } from './ui/mode.js';
 import { runPark, showPark } from './ui/parking.js';
@@ -163,6 +163,7 @@ function init() {
   $('factNext').addEventListener('click', () => { state.factIdx++; renderFact(); });
   $('shareBtn').addEventListener('click', shareCard);
   $('copyLink').addEventListener('click', copyLink);
+  $('calBtn').addEventListener('click', saveCalendar);
 
   $('langToggle').addEventListener('click', () => applyLang(getLang() === 'tr' ? 'en' : 'tr'));
   $('themeToggle').addEventListener('click', () => {
