@@ -1,7 +1,7 @@
 // Sonuç ekranı: hüküm, koltuk şeritleri, zaman kaydırıcısı ve küçük kartlar.
 import { carById, colorById } from '../cars.js';
 import { renderCabin, moveCabinMarker, renderTan, renderSeason, renderBadges, dirName } from '../features.js';
-import { t, getLang } from '../i18n.js';
+import { t, getLang, fmtDec } from '../i18n.js';
 import { buildCarView, drawStrip, escapeHtml, skyAt } from '../render.js';
 import { findGlare, findTwilight, armIndex, sweatLiters, departureScan, sunSide, compareTrips } from '../sim.js';
 import { $, store, reduceMotion, state, sound, fmtTime, fmtDur, breakText, fmtKm, pad, seatName, simOpts, compass, award } from './core.js';
@@ -101,6 +101,7 @@ function renderVerdict() {
     sub = t('verdict.hot', { seat: seatName(hi, en), min: Math.round(dose[hi]) });
   }
   if (state.route.drive > 4 * 3600 && !state.route.stop) sub += ' ' + t('verdict.long');
+  $('verdictNoon').hidden = daylight;
   $('verdictTitle').innerHTML = title;
   $('verdictSub').textContent = sub;
   state.verdictPlain = $('verdictTitle').textContent;
@@ -382,12 +383,12 @@ function renderGlare() {
 }
 
 function countUp(el, to, decimals) {
-  if (reduceMotion()) { el.textContent = to.toFixed(decimals); return; }
+  if (reduceMotion()) { el.textContent = fmtDec(to, decimals); return; }
   const start = performance.now(), dur = 900;
   const step = (now) => {
     const f = Math.min(1, (now - start) / dur);
     const e = 1 - Math.pow(1 - f, 3);
-    el.textContent = (to * e).toFixed(decimals);
+    el.textContent = fmtDec(to * e, decimals);
     if (f < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);

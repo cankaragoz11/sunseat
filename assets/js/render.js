@@ -156,8 +156,9 @@ export function buildCarView(svg, car, seatLabels, compassLabels, paint, rhd = f
     const g = el('g', { 'data-seat': i, style: 'cursor:pointer' }, svg);
     const r = el('rect', { class: 'cv-seat', x, y, width: w, height: sh, rx: 7 }, g);
     const mine = el('rect', { class: 'cv-mine', x: x - 3, y: y - 3, width: w + 6, height: sh + 6, rx: 9, visibility: 'hidden' }, g);
-    const tx = el('text', { class: 'cv-seat-label', x: x + w / 2, y: y + sh / 2 + 3.5 }, g);
-    const lab = el('text', { class: 'cv-seat-label', x: x + w / 2, y: y + sh / 2 - 7, style: 'font-size:7px;opacity:.7' }, g);
+    const tx = el('text', { class: 'cv-seat-label', x: x + w / 2, y: y + sh / 2 + 7.5 }, g);
+    // Ad ve yüzde koltuğun içinde alt alta: ad eskiden koltuğun üst kenarına biniyordu.
+    const lab = el('text', { class: 'cv-seat-label', x: x + w / 2, y: y + sh / 2 - 2.5, style: 'font-size:7px' }, g);
     lab.textContent = seatLabels[i];
     seats.push({ r, tx, mine, g });
   });
@@ -276,7 +277,7 @@ export function skyAt(alt) {
 // ---------- Çizgi grafik (sıcaklık) ----------
 // series: [{ values, cls, label, dash }]. Tek y ekseni, °C.
 export function lineChart({ series, xLabels, w = 340, h = 150, unit = '°C', marker = null, ref = null, label = '' }) {
-  const pad = { l: 34, r: 56, t: 12, b: 22 };
+  const pad = { l: 34, r: 60, t: 12, b: 22 };
   const all = series.flatMap((s) => s.values).concat(ref ? [ref.value] : []);
   let lo = Math.floor(Math.min(...all) - 1), hi = Math.ceil(Math.max(...all) + 1);
   if (hi - lo < 6) { const m = (hi + lo) / 2; lo = Math.floor(m - 3); hi = Math.ceil(m + 3); }
@@ -293,11 +294,15 @@ export function lineChart({ series, xLabels, w = 340, h = 150, unit = '°C', mar
   });
   if (ref) {
     out += `<line class="lc-ref" x1="${pad.l}" x2="${w - pad.r}" y1="${Y(ref.value)}" y2="${Y(ref.value)}"/>`;
-    out += `<text class="lc-reflabel" x="${w - pad.r + 6}" y="${Y(ref.value) + 3.5}">${escapeHtml(ref.label)}</text>`;
   }
-  // Etiketler üst üste binmesin.
-  const ends = series.map((s) => ({ s, y: Y(s.values[s.values.length - 1]) })).sort((a, b) => a.y - b.y);
+  // Sağdaki etiketler (çizgilerin son değeri ve dış hava) üst üste binmesin, alttan da taşmasın.
+  const ends = series.map((s) => ({ s, y: Y(s.values[s.values.length - 1]) }));
+  if (ref) ends.push({ s: ref, y: Y(ref.value) });
+  ends.sort((a, b) => a.y - b.y);
   for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
+  const over = ends[ends.length - 1].y - (h - 8);
+  if (over > 0) ends.forEach((x) => { x.y -= over; });
+  if (ref) out += `<text class="lc-reflabel" x="${w - pad.r + 6}" y="${ends.find((x) => x.s === ref).y + 3.5}">${escapeHtml(ref.label)}</text>`;
   series.forEach((s) => {
     const d = s.values.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ');
     out += `<path class="lc-line ${s.cls}" d="${d}"${s.dash ? ' stroke-dasharray="5 4"' : ''}/>`;

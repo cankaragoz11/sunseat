@@ -2,7 +2,7 @@
 import { unlock } from '../badges.js';
 import { carById, colorById, setCustom, CUSTOM_DEFAULT } from '../cars.js';
 import { renderBadges } from '../features.js';
-import { t, locale } from '../i18n.js';
+import { t, locale, fmtDec } from '../i18n.js';
 import { createSound } from '../sound.js';
 
 export const $ = (id) => document.getElementById(id);
@@ -55,7 +55,7 @@ export function fmtDur(sec) {
   return h ? `${h} ${t('dur.h')} ${mm} ${t('dur.m')}` : `${mm} ${t('dur.m')}`;
 }
 export const breakText = (m) => (m < 60 ? `${m} ${t('dur.m')}` : m % 60 ? fmtDur(m * 60) : `${m / 60} ${t('dur.h')}`);
-export const fmtKm = (m) => (m >= 100000 ? Math.round(m / 1000) : (m / 1000).toFixed(1)) + ' km';
+export const fmtKm = (m) => (m >= 100000 ? Math.round(m / 1000) : fmtDec(m / 1000)) + ' km';
 export const pad = (n) => String(n).padStart(2, '0');
 export const seatName = (i, mid = false) => {
   const s = t('seat.' + state.sim.seatKeys[i]);

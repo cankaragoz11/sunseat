@@ -573,6 +573,8 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 .verdict h2 { font-size: clamp(24px, 2.8vw, 34px); font-weight: 800; letter-spacing: -.035em; max-width: 22ch; }
 .verdict h2 mark { background: none; color: var(--road-line); }
 .verdict p { margin-top: 10px; color: #b9c1c8; max-width: 56ch; }
+.verdict .btn-day { margin-top: 16px; background: var(--road-line); color: #1d2125; }
+.verdict .btn-day[hidden] { display: none; }
 .trip-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin: 0; }
 .trip-meta div { min-width: 0; }
 .trip-meta dt { font-size: 12px; color: #98a2ab; }

@@ -1,5 +1,5 @@
 // Ek kartlar: kabin sıcaklığı, bronzlaşma, mevsimler, rozetler, park sonuçları.
-import { t, locale, getLang } from './i18n.js';
+import { t, locale, getLang, fmtDec } from './i18n.js';
 import { COLORS, colorById } from './cars.js';
 import { tripCabin } from './cabin.js';
 import { tanMap, PARTS } from './tan.js';
@@ -47,7 +47,8 @@ export function renderCabin({ points, car, colorId }) {
     return t('cabin.tip', { time: fmtTime(points[i].ms), t: r0(series[0].values[k]), o: r0(series[1].values[k]) });
   });
   $('cabinSub').textContent = t(car.ac ? 'cabin.subAc' : 'cabin.subNoAc');
-  $('cabinFoot').textContent = `${t('cabin.foot', { color: color.name[document.documentElement.lang] || color.name.tr, d: diff.toFixed(1) })}${cur.assumedTemp ? ' ' + t('cabin.assumed') : ''}`;
+  const paint = color.name[document.documentElement.lang] || color.name.tr;
+  $('cabinFoot').textContent = `${diff < 0.05 ? t('cabin.footSame', { color: paint }) : t('cabin.foot', { color: paint, d: fmtDec(diff) })}${cur.assumedTemp ? ' ' + t('cabin.assumed') : ''}`;
 }
 
 // Kaydırıcı ile grafikteki dikey çizgiyi taşı.
@@ -148,6 +149,7 @@ export function dirName(deg) { return t('dirs')[Math.round(deg / 45) % 8]; }
 export function renderPark({ res, hours, onPreview }) {
   const { best, worst, list, daylight } = res;
   const pct = worst.wheel > 0 ? r0((1 - best.wheel / worst.wheel) * 100) : 0;
+  $('parkNoon').hidden = daylight;
   if (!daylight || worst.score < 1) {
     $('parkTitle').textContent = t('park.nightTitle');
     $('parkSub').textContent = t('park.nightSub');
@@ -196,6 +198,6 @@ export function renderPark({ res, hours, onPreview }) {
   cb.innerHTML = `<div class="legend-row"><span><i class="cool"></i>${t('park.best')}</span><span><i class="hot"></i>${t('park.worst')}</span><span><i class="ref"></i>${t('park.out')}</span></div>
     ${chart.html}<div class="lc-tip" hidden></div>`;
   attachLineHover(cb, chart, series, (i) => t('park.tip', { time: fmtTime(res.times[i]), b: r0(best.temps[i]), w: r0(worst.temps[i]) }));
-  $('parkTempSub').textContent = t('park.tempSub', { best: dirName(best.heading), tb: r0(best.final), worst: dirName(worst.heading), tw: r0(worst.final) });
+  $('parkTempSub').textContent = r0(best.final) === r0(worst.final) ? t('park.tempSame', { tb: r0(best.final) }) : t('park.tempSub', { best: dirName(best.heading), tb: r0(best.final), worst: dirName(worst.heading), tw: r0(worst.final) });
   $('parkFoot').textContent = t('park.foot') + (res.assumedTemp ? ' ' + t('cabin.assumed') : '');
 }

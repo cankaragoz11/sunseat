@@ -38,6 +38,7 @@ export const DICT = {
     'park.nightSub': 'Güneş doğmadan döneceksin. Sabah güneşi için burnu batıya çevirmek iyi bir alışkanlık.',
     'park.read': '<b>{dir} {deg}°</b>: direksiyona {wheel} dk güneş, dönüşte kabin {temp}°C',
     'park.tempSub': 'Burnu {best} yönündeyse {tb}°C, {worst} yönündeyse {tw}°C.',
+    'park.tempSame': 'Hangi yöne bakarsa baksın kabin yaklaşık {tb}°C olur.',
     'park.foot': 'Gölgeli bir yer bulursan bunların hepsini unut: ağaç altı her zaman kazanır.',
     'park.best': 'en iyi yön',
     'park.worst': 'en kötü yön',
@@ -74,6 +75,7 @@ export const DICT = {
     'cabin.cabin': 'kabin',
     'cabin.out': 'dış hava',
     'cabin.foot': '{color} boya. Aynı yolda siyah bir araba beyaza göre en fazla {d}°C daha sıcak olurdu.',
+    'cabin.footSame': '{color} boya. Bu yolculukta arabanın rengi sıcaklığı değiştirmiyor.',
     'cabin.tip': '{time}: kabin <b>{t}°C</b>, dış hava {o}°C',
     'cabin.assumed': 'Dış hava 24°C varsayıldı.',
     'tan.title': 'Bronzlaşma haritası',
@@ -203,6 +205,7 @@ export const DICT = {
     'verdict.lowSub': 'Koltuk seçimi serbest. Yine de en az güneş {seat} koltuğunda.',
     'verdict.nightTitle': 'Gece yolculuğu. Güneş yok, ay var.',
     'verdict.nightSub': 'Koltuk kavgasına gerek yok. Farlarını kontrol et, yanına bir termos çay al.',
+    'night.tryDay': 'Gündüz nasıl olur? 12:00\'ye bak',
     'verdict.roofless': 'Tavan açık: koltuk seçmenin anlamı kalmadı, herkes eşit yanıyor.',
     'verdict.long': 'Uzun yol. İki saatte bir mola ver, koltuk değiştirmek için de iyi bahane.',
     'stop.title': 'Mola: {place}',
@@ -370,6 +373,7 @@ export const DICT = {
     'park.nightSub': 'You will be back before sunrise. Facing west is a good habit for the morning sun.',
     'park.read': '<b>{dir} {deg}°</b>: {wheel} min of sun on the wheel, cabin {temp}°C on return',
     'park.tempSub': 'Nose {best}: {tb}°C. Nose {worst}: {tw}°C.',
+    'park.tempSame': 'Whichever way it faces, the cabin ends up at about {tb}°C.',
     'park.foot': 'Find shade and forget all of this: a tree always wins.',
     'park.best': 'best direction',
     'park.worst': 'worst direction',
@@ -406,6 +410,7 @@ export const DICT = {
     'cabin.cabin': 'cabin',
     'cabin.out': 'outside',
     'cabin.foot': '{color} paint. On the same trip a black car would run up to {d}°C hotter than a white one.',
+    'cabin.footSame': '{color} paint. On this trip the colour of the car makes no difference to the heat.',
     'cabin.tip': '{time}: cabin <b>{t}°C</b>, outside {o}°C',
     'cabin.assumed': 'Assumed 24°C outside.',
     'tan.title': 'Tan map',
@@ -535,6 +540,7 @@ export const DICT = {
     'verdict.lowSub': 'Sit wherever you like. The least sun still goes to the {seat} seat.',
     'verdict.nightTitle': 'Night drive. No sun, just the moon.',
     'verdict.nightSub': 'No need to fight over seats. Check your headlights and bring a flask of tea.',
+    'night.tryDay': 'What about daytime? Try 12:00',
     'verdict.roofless': 'Roof down: picking a seat is pointless, everyone burns equally.',
     'verdict.long': 'Long drive. Stop every two hours. It is also a good excuse to swap seats.',
     'stop.title': 'Stop: {place}',
@@ -667,6 +673,8 @@ export const DICT = {
 
 let lang = 'tr';
 export const getLang = () => lang;
+// Ondalık sayı, dilin kendi ayracıyla: Türkçe 1,5, İngilizce 1.5
+export const fmtDec = (v, n = 1) => v.toLocaleString(locale(), { minimumFractionDigits: n, maximumFractionDigits: n });
 export const locale = () => (lang === 'tr' ? 'tr-TR' : 'en-GB');
 
 export function setLang(l) {

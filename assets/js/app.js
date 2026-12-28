@@ -146,6 +146,16 @@ function init() {
     updateHash();
   }));
   $('retOpen').addEventListener('click', openReturn);
+  // Gece sonucunda her şey sıfır: tek dokunuşla en yakın öğleni göster.
+  const tryNoon = () => {
+    const d = new Date(`${$('date').value}T${$('time').value}`);
+    if (d.getHours() >= 12) d.setDate(d.getDate() + 1);
+    $('date').value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    $('time').value = '12:00';
+    run();
+  };
+  $('verdictNoon').addEventListener('click', tryNoon);
+  $('parkNoon').addEventListener('click', tryNoon);
   const timeChanged = () => { if (state.mode === 'park' ? state.park : state.sim) run(); };
   $('date').addEventListener('change', timeChanged);
   $('time').addEventListener('change', timeChanged);
