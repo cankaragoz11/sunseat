@@ -4,6 +4,15 @@ All notable changes to Sunseat. Format: [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+### Added
+- **What about daytime?** A trip or a parking spot at night has no sun to show, so the result now offers a button that jumps to the nearest noon.
+
+### Fixed
+- The names on the seats of the car drawing (SÜR, ÖN) were half hidden behind the seat's edge.
+- Parking at night said "Nose north: 5°C. Nose north: 5°C." It now says the direction makes no difference, and the labels at the end of the chart no longer sit on top of each other.
+- The paint note said a black car would run "up to 0.0°C hotter"; it now says the colour makes no difference on that trip.
+- Turkish numbers use a decimal comma (1,5 km).
+
 ## [1.5.0] - 2026-12-28
 
 ### Added
